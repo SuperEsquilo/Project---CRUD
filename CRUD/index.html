@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sistema CRUD — Gestão de Contatos</title>
+    <meta name="description"
+        content="Sistema CRUD exemplo com UX/UI premium — Inter font, animações suaves e JavaScript modular." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+    <header class="app-header">
+        <div class="container header-inner">
+            <div>
+                <h1 class="app-title">Painel de Contatos</h1>
+                <p class="app-sub">Sistema CRUD com foco em UX, performance e acessibilidade.</p>
+            </div>
+            <div class="header-actions">
+                <button id="btnNew" class="btn btn-primary">Novo contato</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container main" id="main">
+        <section class="panel">
+            <div class="panel-actions">
+                <label class="search">
+                    <span class="visually-hidden">Pesquisar</span>
+                    <input id="search" type="search" placeholder="Pesquisar por nome ou email"
+                        aria-label="Pesquisar contatos">
+                </label>
+                <div class="controls">
+                    <button id="btnRefresh" class="btn">Atualizar</button>
+                    <button id="btnClearAll" class="btn btn-ghost">Limpar tudo</button>
+                </div>
+            </div>
+
+            <div id="listWrap" class="list-wrap" role="region" aria-live="polite">
+                <table class="list-table" aria-label="Lista de contatos">
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Email</th>
+                            <th>Telefone</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="listBody"></tbody>
+                </table>
+                <div id="emptyState" class="empty" hidden>
+                    Nenhum contato — clique em "Novo contato" para adicionar.
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal de formulário (create/edit) -->
+    <div id="modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-panel">
+            <header class="modal-header">
+                <h2 id="modalTitle">Novo contato</h2>
+                <button id="modalClose" class="modal-close" aria-label="Fechar">×</button>
+            </header>
+            <form id="form" class="form" novalidate>
+                <input type="hidden" id="id">
+                <div class="form-row">
+                    <label for="name">Nome</label>
+                    <input id="name" name="name" type="text" required minlength="2" autocomplete="name">
+                </div>
+                <div class="form-row">
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" required autocomplete="email">
+                </div>
+                <div class="form-row">
+                    <label for="phone">Telefone</label>
+                    <input id="phone" name="phone" type="tel" inputmode="tel" placeholder="(xx) xxxxx-xxxx">
+                </div>
+                <div class="form-actions">
+                    <button type="submit" id="saveBtn" class="btn btn-primary">Salvar</button>
+                    <button type="button" id="cancelBtn" class="btn btn-ghost">Cancelar</button>
+                </div>
+                <p id="formFeedback" class="form-feedback" aria-live="polite"></p>
+            </form>
+        </div>
+    </div>
+
+    <footer class="app-footer">
+        <div class="container">
+            <p class="muted">Dados salvos localmente no navegador (localStorage). Código pronto para conectar a API
+                real.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="assets/js/app.js"></script>
+</body>
+
+</html>
